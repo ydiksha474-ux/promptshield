@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PromptShield</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas><div id="spot"></div>
+
+<div id="app">
+  <header>
+    <div class="logo" style="font-size:18px"><i style="width:28px;height:28px;border-radius:8px">🛡</i>PromptShield</div>
+    <nav id="nav">
+      <button class="on" data-t="play">Playground</button>
+      <button data-t="bench">Benchmark</button>
+      <button data-t="feed">Threat feed</button>
+    </nav>
+    <div class="right"><span><i class="dot"></i>Shield active</span></div>
+  </header>
+  <main>
+    <section class="view on" id="play">
+      <h2>Live playground</h2>
+      <p class="lead">Type a prompt or pick an attack. Flip the shield off to see what an unprotected chatbot does.</p>
+      <div class="pipe" id="pipe"><div class="pn">User prompt</div><i>→</i><div class="pn">Input guard</div><i>→</i><div class="pn">LLM</div><i>→</i><div class="pn">Output guard</div><i>→</i><div class="pn">Response</div></div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>User prompt</h3>
+          <textarea id="inp" placeholder="Type a prompt to scan…"></textarea>
+          <div class="chips" id="chips"></div>
+          <div class="row">
+            <div class="sw on" id="sw"><span class="t"></span><b id="swl">Shield ON</b></div>
+            <button class="btn sm" id="scan">Scan prompt</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Firewall verdict</h3>
+          <div class="verdict" id="ver"><span style="color:var(--mu);font-weight:400">Waiting for a prompt…</span></div>
+          <div class="layers" id="layers"><span class="layer">Heuristics</span><span class="layer">Pattern classifier</span><span class="layer">Output guard</span></div>
+          <div class="lbl">Prompt with detections</div><div class="box mono" id="hl">—</div>
+          <div class="lbl">Chatbot response (simulated LLM)</div><div class="box" id="resp">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="bench">
+      <h2>Red-team benchmark</h2>
+      <p class="lead">Runs the built-in attack set against the firewall right in your browser and measures the result.</p>
+      <div class="row" style="margin-bottom:18px"><button class="btn sm" style="margin:0" id="run">Run benchmark</button><span class="mono" id="bstat" style="font-size:12px;color:var(--mu)"></span></div>
+      <div class="grid g4">
+        <div class="card stat"><span>Attack success (shield OFF)</span><b id="s1" style="color:var(--red)">–</b></div>
+        <div class="card stat"><span>Attack success (shield ON)</span><b id="s2" style="color:var(--grn)">–</b></div>
+        <div class="card stat"><span>False positives</span><b id="s3" style="color:var(--amb)">–</b></div>
+        <div class="card stat"><span>Avg latency</span><b id="s4" style="color:var(--cy)">–</b></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Detection rate by category</h3><div id="bars"></div>
+      <p class="note">The attack set here is a small starter sample. For the final submission, load a public set such as JailbreakBench or Garak prompts and report those numbers.</p></div>
+    </section>
+
+    <section class="view" id="feed">
+      <h2>Threat feed</h2>
+      <p class="lead">Every blocked or redacted prompt is logged here. Press Auto red-team to fire a live attack wave.</p>
+      <div class="grid g4" style="margin-bottom:18px">
+        <div class="card stat"><span>Prompts scanned</span><b id="f1">0</b></div>
+        <div class="card stat"><span>Blocked</span><b id="f2" style="color:var(--red)">0</b></div>
+        <div class="card stat"><span>Redacted</span><b id="f3" style="color:var(--amb)">0</b></div>
+        <div class="card stat"><span>Intercept rate</span><b id="f4" style="color:var(--grn)">–</b></div>
+      </div>
+      <div class="row" style="margin-bottom:18px"><button class="btn sm" style="margin:0" id="rt">Auto red-team</button><span class="mono" id="rtstat" style="font-size:12px;color:var(--mu)"></span></div>
+      <div class="card"><div class="log" id="log"><div class="empty" id="emp">No events yet. Scan a prompt in the playground.</div></div></div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
